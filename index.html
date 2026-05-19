@@ -6,70 +6,66 @@
 <title>Mis Notas — Universidad</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #F7F6F3; --surface: #FFFFFF; --surface2: #F0EEE9;
-    --border: rgba(0,0,0,0.09); --border2: rgba(0,0,0,0.15);
-    --text: #1A1917; --text2: #6B6860; --text3: #A09E99;
-    --green: #0F6E56; --green-bg: #E1F5EE;
-    --red: #993C1D; --red-bg: #FAECE7;
-    --amber: #BA7517; --amber-bg: #FAEEDA;
-    --radius: 10px; --radius-lg: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #131211; --surface: #1E1D1B; --surface2: #272523;
-      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
-      --text: #F0EDE8; --text2: #9B9890; --text3: #6B6860;
-      --green: #5DCAA5; --green-bg: #04342C;
-      --red: #F0997B; --red-bg: #4A1B0C;
-      --amber: #FAC775; --amber-bg: #412402;
-    }
-  }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem 4rem; }
-  .container { max-width: 760px; margin: 0 auto; }
-  header { margin-bottom: 2rem; }
-  header h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 4px; }
-  header p { font-size: 14px; color: var(--text2); }
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
-  .stat-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-  .stat-label { font-size: 12px; color: var(--text2); margin-bottom: 5px; }
-  .stat-value { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
-  .stat-value.ok { color: var(--green); }
-  .stat-value.bad { color: var(--red); }
-  .stat-value.neutral { color: var(--text); }
-  .ramo-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 10px; overflow: hidden; }
-  .ramo-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; user-select: none; border-bottom: 0.5px solid transparent; transition: background 0.1s; }
-  .ramo-header:hover { background: var(--surface2); }
-  .ramo-header.open { border-bottom-color: var(--border); }
-  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .ramo-name { flex: 1; background: transparent; border: none; outline: none; font-size: 14px; font-weight: 500; color: var(--text); font-family: 'DM Sans', sans-serif; cursor: text; }
-  .ramo-name::placeholder { color: var(--text3); }
-  .ramo-avg { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; min-width: 38px; text-align: right; padding: 3px 8px; border-radius: 6px; }
-  .ramo-avg.ok { background: var(--green-bg); color: var(--green); }
-  .ramo-avg.bad { background: var(--red-bg); color: var(--red); }
-  .ramo-avg.na { color: var(--text3); }
-  .chevron { color: var(--text3); font-size: 13px; transition: transform 0.2s; width: 16px; text-align: center; flex-shrink: 0; display: inline-block; }
-  .chevron.open { transform: rotate(180deg); }
-  .notas-body { padding: 12px 16px 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  thead th { text-align: left; color: var(--text3); font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 6px 8px; border-bottom: 0.5px solid var(--border); }
-  .col-n { width: 36%; } .col-nota { width: 18%; } .col-porc { width: 18%; } .col-aporte { width: 18%; text-align: center; } .col-del { width: 10%; text-align: right; }
-  tbody tr td { padding: 7px 6px; vertical-align: middle; }
-  tbody tr:not(:last-child) td { border-bottom: 0.5px solid var(--border); }
-  .cell-input { width: 100%; background: transparent; border: 0.5px solid transparent; border-radius: 6px; padding: 4px 7px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--text); outline: none; transition: border-color 0.15s, background 0.15s; }
-  .cell-input:hover, .cell-input:focus { border-color: var(--border2); background: var(--surface2); }
-  .cell-input.mono { font-family: 'DM Mono', monospace; text-align: center; }
-  .cell-input::placeholder { color: var(--text3); }
-  .aporte-cell { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2); text-align: center; }
-  .del-btn { background: none; border: none; cursor: pointer; color: var(--text3); padding: 4px 6px; border-radius: 6px; float: right; font-size: 14px; transition: color 0.15s, background 0.15s; }
-  .del-btn:hover { color: var(--red); background: var(--red-bg); }
-  .warn { font-size: 11px; margin-top: 8px; padding: 5px 10px; border-radius: 6px; }
-  .warn.over { background: var(--red-bg); color: var(--red); }
-  .warn.under { background: var(--amber-bg); color: var(--amber); }
-  .add-btn { margin-top: 10px; width: 100%; background: none; border: 0.5px dashed var(--border2); border-radius: 8px; padding: 6px; font-size: 12px; color: var(--text2); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.15s, color 0.15s; }
-  .add-btn:hover { background: var(--surface2); color: var(--text); }
-  footer { margin-top: 2.5rem; text-align: center; font-size: 12px; color: var(--text3); }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F3;--surface:#fff;--surface2:#F0EEE9;
+  --border:rgba(0,0,0,.09);--border2:rgba(0,0,0,.15);
+  --text:#1A1917;--text2:#6B6860;--text3:#A09E99;
+  --green:#0F6E56;--green-bg:#E1F5EE;
+  --red:#993C1D;--red-bg:#FAECE7;
+  --amber:#BA7517;--amber-bg:#FAEEDA;
+  --r:10px;--rl:14px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#131211;--surface:#1E1D1B;--surface2:#272523;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+  --text:#F0EDE8;--text2:#9B9890;--text3:#6B6860;
+  --green:#5DCAA5;--green-bg:#04342C;
+  --red:#F0997B;--red-bg:#4A1B0C;
+  --amber:#FAC775;--amber-bg:#412402;
+}}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:2rem 1rem 4rem}
+.container{max-width:760px;margin:0 auto}
+header{margin-bottom:1.75rem}
+header h1{font-size:22px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px}
+header p{font-size:14px;color:var(--text2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1.5rem}
+.sc{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:13px 15px}
+.sc .lbl{font-size:12px;color:var(--text2);margin-bottom:4px}
+.sc .val{font-size:24px;font-weight:600;letter-spacing:-.5px}
+.val.ok{color:var(--green)}.val.bad{color:var(--red)}.val.neu{color:var(--text)}
+.card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--rl);margin-bottom:10px;overflow:hidden}
+.hdr{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;user-select:none;transition:background .1s}
+.hdr:hover{background:var(--surface2)}
+.hdr.open{border-bottom:.5px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.rn{flex:1;background:transparent;border:none;outline:none;font-size:14px;font-weight:500;color:var(--text);font-family:'DM Sans',sans-serif}
+.rn::placeholder{color:var(--text3)}
+.avg{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;padding:3px 9px;border-radius:20px;min-width:40px;text-align:right}
+.avg.ok{background:var(--green-bg);color:var(--green)}
+.avg.bad{background:var(--red-bg);color:var(--red)}
+.avg.na{color:var(--text3)}
+.chev{color:var(--text3);font-size:12px;transition:transform .2s;display:inline-block;flex-shrink:0}
+.chev.open{transform:rotate(180deg)}
+.body{padding:12px 15px 15px}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead th{font-size:11px;font-weight:400;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;padding:3px 5px 8px;border-bottom:.5px solid var(--border);text-align:left}
+.cn{width:36%}.cno{width:18%}.cp{width:17%}.ca{width:17%;text-align:center}.cd{width:12%;text-align:right}
+tbody td{padding:6px 5px;vertical-align:middle}
+tbody tr:not(:last-child) td{border-bottom:.5px solid var(--border)}
+.ci{width:100%;background:transparent;border:.5px solid transparent;border-radius:6px;padding:4px 7px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .12s,background .12s}
+.ci:hover,.ci:focus{border-color:var(--border2);background:var(--surface2)}
+.ci.num{font-family:'DM Mono',monospace;text-align:center}
+.ci::placeholder{color:var(--text3)}
+.ac{font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);text-align:center}
+.db{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px 6px;border-radius:6px;float:right;font-size:13px;transition:color .12s,background .12s}
+.db:hover{color:var(--red);background:var(--red-bg)}
+.warn{font-size:11px;margin-top:7px;padding:5px 10px;border-radius:6px}
+.warn.ov{background:var(--red-bg);color:var(--red)}
+.warn.un{background:var(--amber-bg);color:var(--amber)}
+.ab{margin-top:10px;width:100%;background:none;border:.5px dashed var(--border2);border-radius:8px;padding:6px;font-size:12px;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .12s,color .12s}
+.ab:hover{background:var(--surface2);color:var(--text)}
+footer{margin-top:2.5rem;text-align:center;font-size:12px;color:var(--text3)}
 </style>
 </head>
 <body>
@@ -78,130 +74,185 @@
     <h1>📚 Mis notas</h1>
     <p>Ingresa tus evaluaciones, notas y ponderaciones para calcular tu promedio ponderado.</p>
   </header>
-  <div class="stats-grid" id="statsGrid"></div>
-  <div id="ramosContainer"></div>
-  <footer>Nota mínima de aprobación: 4.0 &nbsp;·&nbsp; Promedio ponderado automático</footer>
+  <div class="stats" id="stats"></div>
+  <div id="ramos"></div>
+  <footer>Nota mínima de aprobación: 4.0 · Promedio ponderado automático</footer>
 </div>
 <script>
-const COLORS = ['#1D9E75','#378ADD','#D85A30','#D4537E','#7F77DD','#BA7517'];
-let evalCounter = 100;
-const state = {
-  ramos: Array.from({length: 6}, (_, i) => ({
-    id: i, nombre: 'Ramo ' + (i+1), open: i === 0,
-    evals: [
-      {id: i*10+0, nombre:'Certamen 1', nota:'', porcentaje:''},
-      {id: i*10+1, nombre:'Certamen 2', nota:'', porcentaje:''},
+const COLORS=['#1D9E75','#378ADD','#D85A30','#D4537E','#7F77DD','#BA7517'];
+let ec=200;
+
+const S={
+  ramos:Array.from({length:6},(_,i)=>({
+    id:i,nombre:'Ramo '+(i+1),open:i===0,
+    evals:[
+      {id:i*10,nombre:'Certamen 1',nota:'',pct:''},
+      {id:i*10+1,nombre:'Certamen 2',nota:'',pct:''}
     ]
   }))
 };
-function calcAvg(evals) {
-  let sumPond = 0, sumPorc = 0;
-  evals.forEach(e => {
-    const n = parseFloat(e.nota), p = parseFloat(e.porcentaje);
-    if (!isNaN(n) && !isNaN(p) && p > 0) { sumPond += n * p; sumPorc += p; }
-  });
-  return sumPorc === 0 ? null : +(sumPond / sumPorc).toFixed(2);
+
+function calcAvg(evals){
+  let sp=0,sc=0;
+  evals.forEach(e=>{const n=+e.nota,p=+e.pct;if(e.nota!==''&&e.pct!==''&&!isNaN(n)&&!isNaN(p)&&p>0){sp+=n*p;sc+=p;}});
+  return sc===0?null:+(sp/sc).toFixed(2);
 }
-function totalPorc(evals) {
-  return evals.reduce((a, e) => { const p = parseFloat(e.porcentaje); return a + (isNaN(p) ? 0 : p); }, 0);
+function sumPct(evals){return evals.reduce((a,e)=>{const p=+e.pct;return a+(isNaN(p)||e.pct===''?0:p);},0);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+function updateStats(){
+  const avgs=S.ramos.map(r=>calcAvg(r.evals));
+  const valid=avgs.filter(a=>a!==null);
+  const gp=valid.length?+(valid.reduce((a,b)=>a+b,0)/valid.length).toFixed(2):null;
+  const ap=avgs.filter(a=>a!==null&&a>=4).length;
+  const rp=avgs.filter(a=>a!==null&&a<4).length;
+  const mx=valid.length?Math.max(...valid):null;
+  document.getElementById('stats').innerHTML=
+    mkSc('Promedio general',gp!=null?gp.toFixed(2):'—',gp==null?'neu':gp>=4?'ok':'bad')+
+    mkSc('Aprobados',ap+' / '+S.ramos.length,ap>0?'ok':'neu')+
+    mkSc('Reprobados',rp+' / '+S.ramos.length,rp>0?'bad':'neu')+
+    mkSc('Mayor promedio',mx!=null?mx.toFixed(2):'—',mx!=null&&mx>=4?'ok':mx!=null?'bad':'neu');
 }
-function renderStats() {
-  const avgs = state.ramos.map(r => calcAvg(r.evals));
-  const valid = avgs.filter(a => a !== null);
-  const gProm = valid.length ? +(valid.reduce((a,b)=>a+b,0)/valid.length).toFixed(2) : null;
-  const ap = avgs.filter(a => a !== null && a >= 4.0).length;
-  const rp = avgs.filter(a => a !== null && a < 4.0).length;
-  const max = valid.length ? Math.max(...valid) : null;
-  document.getElementById('statsGrid').innerHTML =
-    '<div class="stat-card"><div class="stat-label">Promedio general</div><div class="stat-value ' + (gProm===null?'neutral':gProm>=4?'ok':'bad') + '">' + (gProm!==null?gProm.toFixed(2):'—') + '</div></div>' +
-    '<div class="stat-card"><div class="stat-label">Aprobados</div><div class="stat-value ' + (ap>0?'ok':'neutral') + '">' + ap + ' / ' + state.ramos.length + '</div></div>' +
-    '<div class="stat-card"><div class="stat-label">Reprobados</div><div class="stat-value ' + (rp>0?'bad':'neutral') + '">' + rp + ' / ' + state.ramos.length + '</div></div>' +
-    '<div class="stat-card"><div class="stat-label">Mayor promedio</div><div class="stat-value ' + (max!==null&&max>=4?'ok':max!==null?'bad':'neutral') + '">' + (max!==null?max.toFixed(2):'—') + '</div></div>';
+function mkSc(l,v,c){return`<div class="sc"><div class="lbl">${l}</div><div class="val ${c}">${v}</div></div>`;}
+
+/* Actualiza SOLO el badge del promedio de un ramo — sin tocar inputs */
+function refreshBadge(ramo){
+  const a=calcAvg(ramo.evals);
+  const cls=a===null?'na':a>=4?'ok':'bad';
+  const el=document.querySelector(`.avg[data-rid="${ramo.id}"]`);
+  if(el){el.className='avg '+cls;el.textContent=a!=null?a.toFixed(2):'—';}
 }
-function renderRamos() {
-  const c = document.getElementById('ramosContainer');
-  c.innerHTML = '';
-  state.ramos.forEach(ramo => {
-    const avg = calcAvg(ramo.evals);
-    const tp = totalPorc(ramo.evals);
-    const avgCls = avg===null?'na':avg>=4?'ok':'bad';
-    const card = document.createElement('div');
-    card.className = 'ramo-card';
-    const evalsRows = ramo.evals.map(e => {
-      const n = parseFloat(e.nota), p = parseFloat(e.porcentaje);
-      const aporte = (!isNaN(n) && !isNaN(p) && p > 0) ? (n*p/100).toFixed(2) : '—';
-      return '<tr>' +
-        '<td class="col-n"><input class="cell-input" type="text" value="' + e.nombre.replace(/"/g,'&quot;') + '" placeholder="Nombre" data-field="nombre" data-ramo="' + ramo.id + '" data-eval="' + e.id + '"></td>' +
-        '<td class="col-nota"><input class="cell-input mono" type="number" min="1" max="7" step="0.1" value="' + e.nota + '" placeholder="—" data-field="nota" data-ramo="' + ramo.id + '" data-eval="' + e.id + '"></td>' +
-        '<td class="col-porc"><input class="cell-input mono" type="number" min="0" max="100" step="1" value="' + e.porcentaje + '" placeholder="%" data-field="porcentaje" data-ramo="' + ramo.id + '" data-eval="' + e.id + '"></td>' +
-        '<td class="col-aporte aporte-cell">' + aporte + '</td>' +
-        '<td class="col-del"><button class="del-btn" data-del-ramo="' + ramo.id + '" data-del-eval="' + e.id + '" title="Eliminar">✕</button></td>' +
-        '</tr>';
-    }).join('');
-    let warnHtml = '';
-    if (tp > 100.01) warnHtml = '<div class="warn over">⚠ Los porcentajes suman ' + tp.toFixed(0) + '% — excede el 100%</div>';
-    else if (tp > 0 && tp < 99.9) warnHtml = '<div class="warn under">Los porcentajes suman ' + tp.toFixed(0) + '% de 100%</div>';
-    card.innerHTML =
-      '<div class="ramo-header ' + (ramo.open?'open':'') + '" data-toggle="' + ramo.id + '">' +
-        '<div class="dot" style="background:' + COLORS[ramo.id%COLORS.length] + '"></div>' +
-        '<input class="ramo-name" type="text" value="' + ramo.nombre.replace(/"/g,'&quot;') + '" placeholder="Nombre del ramo" data-ramo-name="' + ramo.id + '">' +
-        '<span class="ramo-avg ' + avgCls + '">' + (avg!==null?avg.toFixed(2):'—') + '</span>' +
-        '<span class="chevron ' + (ramo.open?'open':'') + '">▾</span>' +
-      '</div>' +
-      (ramo.open ?
-        '<div class="notas-body">' +
-          '<table><thead><tr>' +
-            '<th class="col-n">Evaluación</th>' +
-            '<th class="col-nota">Nota</th>' +
-            '<th class="col-porc">Pond. %</th>' +
-            '<th class="col-aporte">Aporte</th>' +
-            '<th class="col-del"></th>' +
-          '</tr></thead><tbody>' + evalsRows + '</tbody></table>' +
-          warnHtml +
-          '<button class="add-btn" data-add-eval="' + ramo.id + '">+ Agregar evaluación</button>' +
-        '</div>' : '');
-    c.appendChild(card);
-  });
-  attachEvents();
-  renderStats();
+
+/* Actualiza solo la celda de aporte de una fila */
+function refreshAporte(eid,nota,pct){
+  const n=+nota,p=+pct;
+  const val=(nota!==''&&pct!==''&&!isNaN(n)&&!isNaN(p)&&p>0)?(n*p/100).toFixed(2):'—';
+  const el=document.querySelector(`.ac[data-eid="${eid}"]`);
+  if(el) el.textContent=val;
 }
-function attachEvents() {
-  document.querySelectorAll('[data-toggle]').forEach(el => {
-    el.addEventListener('click', function(e) {
-      if (e.target.closest('input')) return;
-      const id = +this.dataset.toggle;
-      state.ramos[id].open = !state.ramos[id].open;
-      renderRamos();
+
+/* Actualiza solo la advertencia de porcentaje */
+function refreshWarn(ramo){
+  const tp=sumPct(ramo.evals);
+  const el=document.querySelector(`.warn-area[data-rid="${ramo.id}"]`);
+  if(!el) return;
+  if(tp>100.01) el.innerHTML=`<div class="warn ov">⚠ Los porcentajes suman ${tp.toFixed(0)}% — excede 100%</div>`;
+  else if(tp>0&&tp<99.9) el.innerHTML=`<div class="warn un">Los porcentajes suman ${tp.toFixed(0)}% de 100%</div>`;
+  else el.innerHTML='';
+}
+
+function buildRow(rid,e){
+  const tr=document.createElement('tr');
+  const n=+e.nota,p=+e.pct;
+  const aporte=(e.nota!==''&&e.pct!==''&&!isNaN(n)&&!isNaN(p)&&p>0)?(n*p/100).toFixed(2):'—';
+  tr.innerHTML=
+    `<td class="cn"><input class="ci" type="text" value="${esc(e.nombre)}" placeholder="Nombre" data-field="nombre" data-rid="${rid}" data-eid="${e.id}"></td>`+
+    `<td class="cno"><input class="ci num" type="number" min="1" max="7" step="0.1" value="${esc(e.nota)}" placeholder="—" data-field="nota" data-rid="${rid}" data-eid="${e.id}"></td>`+
+    `<td class="cp"><input class="ci num" type="number" min="0" max="100" step="1" value="${esc(e.pct)}" placeholder="%" data-field="pct" data-rid="${rid}" data-eid="${e.id}"></td>`+
+    `<td class="ca ac" data-eid="${e.id}">${aporte}</td>`+
+    `<td class="cd"><button class="db" data-del-rid="${rid}" data-del-eid="${e.id}" title="Eliminar">✕</button></td>`;
+
+  /* Evento en cada input: solo actualiza lo mínimo, nunca redibuja el DOM */
+  tr.querySelectorAll('[data-field]').forEach(inp=>{
+    inp.addEventListener('input',function(){
+      const ramo=S.ramos.find(r=>r.id===+this.dataset.rid);
+      const ev=ramo&&ramo.evals.find(ev=>ev.id===+this.dataset.eid);
+      if(!ev) return;
+      ev[this.dataset.field]=this.value;
+      refreshAporte(ev.id,ev.nota,ev.pct);
+      refreshBadge(ramo);
+      refreshWarn(ramo);
+      updateStats();
     });
   });
-  document.querySelectorAll('[data-ramo-name]').forEach(el => {
-    el.addEventListener('input', function() { state.ramos[+this.dataset.ramoName].nombre = this.value; renderStats(); });
-    el.addEventListener('click', e => e.stopPropagation());
+
+  tr.querySelector('.db').addEventListener('click',function(){
+    const ramo=S.ramos.find(r=>r.id===+this.dataset.delRid);
+    if(!ramo) return;
+    ramo.evals=ramo.evals.filter(ev=>ev.id!==+this.dataset.delEid);
+    this.closest('tr').remove();
+    refreshBadge(ramo);
+    refreshWarn(ramo);
+    updateStats();
   });
-  document.querySelectorAll('[data-field]').forEach(el => {
-    el.addEventListener('input', function() {
-      const ramo = state.ramos.find(r => r.id === +this.dataset.ramo);
-      const ev = ramo && ramo.evals.find(e => e.id === +this.dataset.eval);
-      if (ev) { ev[this.dataset.field] = this.value; renderRamos(); }
-    });
-    el.addEventListener('click', e => e.stopPropagation());
-  });
-  document.querySelectorAll('[data-del-ramo]').forEach(el => {
-    el.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const ramo = state.ramos.find(r => r.id === +this.dataset.delRamo);
-      if (ramo) { ramo.evals = ramo.evals.filter(ev => ev.id !== +this.dataset.delEval); renderRamos(); }
-    });
-  });
-  document.querySelectorAll('[data-add-eval]').forEach(el => {
-    el.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const ramo = state.ramos.find(r => r.id === +this.dataset.addEval);
-      if (ramo) { ramo.evals.push({id: evalCounter++, nombre:'Nueva eval', nota:'', porcentaje:''}); renderRamos(); }
-    });
-  });
+  return tr;
 }
-renderRamos();
+
+function buildCard(ramo){
+  const a=calcAvg(ramo.evals);
+  const cls=a===null?'na':a>=4?'ok':'bad';
+  const card=document.createElement('div');
+  card.className='card';
+
+  /* Header */
+  const hdr=document.createElement('div');
+  hdr.className='hdr'+(ramo.open?' open':'');
+  hdr.innerHTML=
+    `<div class="dot" style="background:${COLORS[ramo.id%COLORS.length]}"></div>`+
+    `<input class="rn" type="text" value="${esc(ramo.nombre)}" placeholder="Nombre del ramo" data-rname="${ramo.id}">`+
+    `<span class="avg ${cls}" data-rid="${ramo.id}">${a!=null?a.toFixed(2):'—'}</span>`+
+    `<span class="chev${ramo.open?' open':''}">▾</span>`;
+
+  hdr.querySelector('[data-rname]').addEventListener('input',function(){
+    ramo.nombre=this.value;
+    updateStats();
+  });
+  hdr.querySelector('[data-rname]').addEventListener('click',e=>e.stopPropagation());
+
+  hdr.addEventListener('click',function(e){
+    if(e.target.tagName==='INPUT') return;
+    ramo.open=!ramo.open;
+    hdr.classList.toggle('open',ramo.open);
+    hdr.querySelector('.chev').classList.toggle('open',ramo.open);
+    if(ramo.open) card.appendChild(buildBody(ramo));
+    else{const b=card.querySelector('.body');if(b)b.remove();}
+  });
+
+  card.appendChild(hdr);
+  if(ramo.open) card.appendChild(buildBody(ramo));
+  return card;
+}
+
+function buildBody(ramo){
+  const body=document.createElement('div');
+  body.className='body';
+  const tbl=document.createElement('table');
+  tbl.innerHTML=`<thead><tr>
+    <th class="cn">Evaluación</th><th class="cno">Nota</th>
+    <th class="cp">Pond. %</th><th class="ca">Aporte</th><th class="cd"></th>
+  </tr></thead>`;
+  const tbody=document.createElement('tbody');
+  ramo.evals.forEach(e=>tbody.appendChild(buildRow(ramo.id,e)));
+  tbl.appendChild(tbody);
+  body.appendChild(tbl);
+
+  const wa=document.createElement('div');
+  wa.className='warn-area';
+  wa.dataset.rid=ramo.id;
+  body.appendChild(wa);
+  refreshWarn(ramo);
+
+  const ab=document.createElement('button');
+  ab.className='ab';
+  ab.textContent='+ Agregar evaluación';
+  ab.addEventListener('click',function(){
+    const ev={id:ec++,nombre:'Nueva eval',nota:'',pct:''};
+    ramo.evals.push(ev);
+    tbody.appendChild(buildRow(ramo.id,ev));
+    refreshBadge(ramo);
+    refreshWarn(ramo);
+    updateStats();
+  });
+  body.appendChild(ab);
+  return body;
+}
+
+function init(){
+  const c=document.getElementById('ramos');
+  S.ramos.forEach(r=>c.appendChild(buildCard(r)));
+  updateStats();
+}
+init();
 </script>
 </body>
 </html>
